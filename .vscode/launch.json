@@ -19,7 +19,15 @@
       "console": "integratedTerminal",
       "program": "flatpak-poetry-generator.py",
       "justMyCode": true,
-      "args": ["poetry.lock"]
+      "args": [
+        "poetry.lock",
+        "--production",
+        // PySide is provided by the io.qt.PySide.BaseApp Flatpak base
+        "--exclude", "pyside6",
+        "--exclude", "pyside6-addons",
+        "--exclude", "pyside6-essentials",
+        "--exclude", "shiboken6"
+      ]
     }
   ]
 }
