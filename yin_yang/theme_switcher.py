@@ -42,14 +42,20 @@ def set_mode(dark: bool, force=False):
             if force and isinstance(p, Notification):
                 # skip sound and notify on apply settings
                 continue
-            try:
-                logger.info(f'Changing theme in plugin {p.name}')
-                p_thread = Thread(target=p.set_mode, args=[dark], name=p.name)
-                p_thread.start()
-            except Exception as e:
-                logger.error('Error while changing theme in ' + p.name, exc_info=e)
+            logger.info(f'Changing theme in plugin {p.name}')
+            p_thread = Thread(target=_set_plugin_mode, args=[p, dark], name=p.name)
+            p_thread.start()
 
     config.dark_mode = dark
+
+
+def _set_plugin_mode(plugin, dark: bool):
+    """Runs in the plugin's thread, so errors reach the log instead of only stderr"""
+
+    try:
+        plugin.set_mode(dark)
+    except Exception:
+        logger.exception(f'Error while changing theme in {plugin.name}')
 
 
 def set_desired_theme(force: bool = False):

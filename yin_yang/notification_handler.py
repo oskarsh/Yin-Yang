@@ -27,6 +27,9 @@ class NotificationHandler(Handler):
     """Shows logs as notifications"""
 
     def emit(self, record):
-        connection = QDBusConnection.sessionBus()
-        message = create_dbus_message(record.levelname, str(record.msg))
-        connection.call(message)
+        try:
+            connection = QDBusConnection.sessionBus()
+            message = create_dbus_message(record.levelname, record.getMessage())
+            connection.call(message)
+        except Exception:
+            self.handleError(record)

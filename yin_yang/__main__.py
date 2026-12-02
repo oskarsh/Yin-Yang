@@ -55,10 +55,10 @@ def setup_logger(use_systemd_journal: bool):
             level=logging.WARNING,
             format='%(asctime)s %(levelname)s - %(name)s: %(message)s'
         )
-        # and add a handler that limits the size to 1 GB
+        # and add a handler that limits the size to 5 MiB (plus one backup)
         file_handler = RotatingFileHandler(
             str(Path.home()) + '/.local/share/yin_yang.log',
-            maxBytes=10**9, backupCount=1
+            maxBytes=5 * 1024**2, backupCount=1
         )
         logging.root.addHandler(file_handler)
 
@@ -157,5 +157,5 @@ else:
     # Show the window only if not started minimized
     if not arguments.minimized:
         window.show()
-    
+
     sys.exit(app.exec())

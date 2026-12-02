@@ -483,7 +483,7 @@ class ConfigManager(dict):
 # NOTE change the version here if the structure of the config file has been modified
 config = ConfigManager()
 
-logger.info('Detected desktop:', config.desktop)
+logger.info('Detected desktop: %s', config.desktop)
 
 # set plugin themes
 for pl in filter(lambda pl: pl.available, plugins):
